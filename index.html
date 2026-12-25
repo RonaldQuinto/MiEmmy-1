@@ -530,10 +530,12 @@ function abrir(i, b){
   if (c.audio){
     const a = poner("audio", {src:c.audio, controls:true, preload:"metadata"});
     pausarMusica(a);
-    if (c.autoplay){
-      reproduciendo.add(a); musica.pause(); marcar();   // se pausa la música YA, antes de que el clic llegue a sonar()
-      a.play().catch(() => { reproduciendo.delete(a); sonar(); });
-    }
+  }
+  // la voz de la carta (o su audio) empieza sola al abrir la puerta
+  const solo = media.querySelector("audio");
+  if (solo){
+    reproduciendo.add(solo); musica.pause(); marcar();
+    solo.play().catch(() => { reproduciendo.delete(solo); sonar(); });
   }
   const cup = document.getElementById("cartaCupon");
   cup.hidden = !c.regalo; cup.textContent = c.regalo || "";
